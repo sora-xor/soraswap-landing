@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SORA Swap is the SORA Nexus DeFi venue for DLMM spot swaps, n3x, perps, options, farms, cover, automation, launchpad flows, wallet state, and crosschain proofs."
+    />
+    <meta
+      name="keywords"
+      content="SORA Swap, SoraSwap, SORA, XOR, Sora Nexus, DLMM, n3x, perps, farms, launchpad, options, cover, automation, crosschain, Torii, Taira"
+    />
+    <meta property="og:title" content="SORA Swap - SORA Nexus DeFi venue" />
+    <meta
+      property="og:description"
+      content="Open the SORA Swap terminal on the Taira testnet."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://soraswap.org" />
+    <title>SORA Swap - SORA Nexus DeFi venue</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css?v=20261130-connect" />
+    <script type="module" src="./vendor/iroha-connect-13ec0d225330/iroha-connect.js" integrity="sha384-AZjq/JgDBrujqW2XkexI+45cYsbA2NOrMir04BV9wDoAzYtR+U8GDnnpx5EG4SL7"></script>
+    <script src="./src/main.js?v=20261130-connect" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="lava-field" aria-hidden="true">
+      <span class="lava-blob lava-blob--one"></span>
+      <span class="lava-blob lava-blob--two"></span>
+      <span class="lava-blob lava-blob--three"></span>
+      <span class="lava-blob lava-blob--four"></span>
+      <span class="lava-blob lava-blob--five"></span>
+    </div>
+
+    <header class="site-header surface">
+      <a class="brand-lockup" href="#top" aria-label="SORA Swap home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/brand/sora-logomark.svg" alt="" />
+        </span>
+        <span>
+          <span class="eyebrow small">SORA</span>
+          <strong>SORA Swap</strong>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#story">Protocol</a>
+        <a href="#features">Products</a>
+        <a href="#access">Testnet</a>
+      </nav>
+      <iroha-connect
+        class="wallet-connect"
+        torii-url="https://minamoto.sora.org"
+        network-id="hash:92BA5E1F9D6327C0CF8591C9F879D9F2F2A87C2B43EFEC86B3717138B6719BD3#FE85"
+        app-name="SoraSwap"
+        launch-protocol="fearless"
+        sakura="off"
+      ></iroha-connect>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__grid">
+          <div class="hero__copy" data-reveal>
+            <div class="hero-brand-lockup" aria-label="SORA brand">
+              <img src="./assets/brand/sora-logo-landscape.svg" alt="SORA" />
+              <span>Swap</span>
+            </div>
+            <p class="eyebrow">SORA Nexus DeFi venue</p>
+            <h1 id="hero-title">SORA Swap</h1>
+            <p class="hero__lead">
+              Swap spot, mint n3x, stake farms, open perps, buy cover, join launchpads, bridge assets, and sign every draft through one SORA Nexus terminal.
+            </p>
+            <div class="hero__actions" aria-label="Hero actions">
+              <a class="action-button primary" href="https://test.soraswap.org" target="_blank" rel="noreferrer">
+                <span>Open testnet</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h12" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="action-button secondary" href="#story"><span>Explore products</span></a>
+            </div>
+            <div class="hero__signals" aria-label="SoraSwap highlights">
+              <article>
+                <span>Trade</span>
+                <strong>DLMM active-bin quotes</strong>
+              </article>
+              <article>
+                <span>Risk</span>
+                <strong>Perps, options, cover</strong>
+              </article>
+              <article>
+                <span>Runtime</span>
+                <strong>Torii, Connect, registry</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero__visual" aria-hidden="true">
+            <div class="cockpit-board" data-depth="0.12">
+              <div class="cockpit-masthead">
+                <div>
+                  <div class="terminal-brand">
+                    <img src="./assets/brand/sora-logomark.svg" alt="" />
+                    <p class="eyebrow small">SORA Nexus</p>
+                  </div>
+                  <strong>Live DeFi terminal</strong>
+                  <span>Spot, yield, risk, bridge, and launchpad actions from one connected account.</span>
+                </div>
+                <div class="env-chip">testnet</div>
+              </div>
+
+              <div class="terminal-tabs" aria-label="Terminal modules">
+                <span class="active">Spot</span>
+                <span>Earn</span>
+                <span>Perps</span>
+                <span>Cover</span>
+                <span>Bridge</span>
+              </div>
+
+              <div class="terminal-layout">
+                <section class="trade-module">
+                  <div class="trade-module__head">
+                    <div>
+                      <p class="eyebrow small">Spot swap</p>
+                      <strong>XOR / USDT</strong>
+                    </div>
+                    <span class="route-badge">DLMM active bin</span>
+                  </div>
+                  <div class="field-preview">
+                    <span>You pay</span>
+                    <strong><img src="./assets/brand/xor-token.svg" alt="" />100 XOR</strong>
+                  </div>
+                  <div class="swap-arrow" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div class="field-preview">
+                    <span>You receive</span>
+                    <strong>102.48 USDT</strong>
+                  </div>
+                  <div class="quote-grid">
+                    <span>Impact <strong>0.18%</strong></span>
+                    <span>Min out <strong>101.96</strong></span>
+                    <span>Route <strong>2 bins</strong></span>
+                  </div>
+                  <div class="submit-preview">Prepare swap draft</div>
+                </section>
+
+                <section class="capability-panel">
+                  <div class="capability-row">
+                    <span>Earn</span>
+                    <strong>Mint n3x, stake farms</strong>
+                  </div>
+                  <div class="capability-row">
+                    <span>Risk</span>
+                    <strong>Perps, options, cover</strong>
+                  </div>
+                  <div class="capability-row">
+                    <span>Launch</span>
+                    <strong>Sales, claims, liquidity</strong>
+                  </div>
+                  <div class="capability-row">
+                    <span>Move</span>
+                    <strong>Bridge, proofs, finality</strong>
+                  </div>
+                </section>
+              </div>
+
+              <div class="chart-frame">
+                <div class="chart-frame__meta">
+                  <span class="status-dot"></span>
+                  <strong>Torii market data</strong>
+                  <span>Fills, candles, balances, activity</span>
+                </div>
+                <svg viewBox="0 0 720 300" preserveAspectRatio="none">
+                  <path class="grid-line" d="M0 238H720M0 168H720M0 98H720" />
+                  <path class="buy-line" d="M0 220 C70 190 110 204 162 170 C235 122 284 151 340 118 C420 70 455 122 512 92 C588 53 630 70 720 40" />
+                  <path class="sell-line" d="M0 260 C80 250 120 212 180 226 C260 244 300 186 370 204 C470 230 505 154 585 170 C640 181 690 125 720 132" />
+                </svg>
+              </div>
+
+              <div class="terminal-activity">
+                <div>
+                  <span>Connect</span>
+                  <strong>Wallet ready</strong>
+                </div>
+                <div>
+                  <span>Draft</span>
+                  <strong>Swap queued</strong>
+                </div>
+                <div>
+                  <span>Risk</span>
+                  <strong>Health ok</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="SoraSwap modules">
+        <div class="ticker__track">
+          <span>DLMM router</span>
+          <span>n3x hub</span>
+          <span>Perps engine</span>
+          <span>Farms</span>
+          <span>Launchpad</span>
+          <span>Options</span>
+          <span>Cover</span>
+          <span>Automation queue</span>
+          <span>Wallet state</span>
+          <span>Crosschain proofs</span>
+          <span>Torii runtime</span>
+          <span>Iroha Connect</span>
+          <span>DLMM router</span>
+          <span>n3x hub</span>
+          <span>Perps engine</span>
+          <span>Farms</span>
+          <span>Launchpad</span>
+          <span>Options</span>
+          <span>Cover</span>
+          <span>Automation queue</span>
+          <span>Wallet state</span>
+          <span>Crosschain proofs</span>
+          <span>Torii runtime</span>
+          <span>Iroha Connect</span>
+        </div>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story__pin">
+          <div class="story__copy" data-reveal>
+            <p class="eyebrow">Protocol</p>
+            <h2 id="story-title">The testnet app is a live protocol workbench.</h2>
+            <div class="story-steps" aria-label="Protocol feature story">
+              <article class="story-step is-active" data-step="0">
+                <span>01</span>
+                <h3>Resolve the market</h3>
+                <p>Choose an account, discover the deployed DLMM pair, and quote the active bin before preparing a spot draft.</p>
+              </article>
+              <article class="story-step" data-step="1">
+                <span>02</span>
+                <h3>Operate DeFi modules</h3>
+                <p>Mint or redeem n3x, stake farms, claim rewards, register cover, and enqueue automation jobs from live module state.</p>
+              </article>
+              <article class="story-step" data-step="2">
+                <span>03</span>
+                <h3>Trade derivatives</h3>
+                <p>Open or modify perps, buy or exercise options, and attach Soracles attestations where the contract flow needs them.</p>
+              </article>
+              <article class="story-step" data-step="3">
+                <span>04</span>
+                <h3>Inspect proofs</h3>
+                <p>Track crosschain routes, derive burn message ids, compare finality roots, and submit proof bundles only when the route is ready.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="story__graphic" aria-hidden="true">
+            <div class="story-surface">
+              <div class="story-surface__head">
+                <div>
+                  <p class="eyebrow small">Runtime state</p>
+                  <strong>Contracts, drafts, proofs</strong>
+                </div>
+                <div class="chart-legend">
+                  <span class="buy">Ready</span>
+                  <span class="sell">Needs input</span>
+                </div>
+              </div>
+              <svg class="story-chart" viewBox="0 0 720 400" preserveAspectRatio="none">
+                <path class="story-grid" d="M0 330H720M0 250H720M0 170H720M0 90H720" />
+                <path class="story-buy" d="M0 320 C80 255 132 288 205 220 C276 153 346 190 412 124 C510 26 586 88 720 42" />
+                <path class="story-sell" d="M0 365 C90 320 144 342 220 290 C302 232 360 292 440 230 C530 162 620 218 720 144" />
+              </svg>
+              <div class="story-meter"><span></span></div>
+            </div>
+
+            <div class="story-layer story-layer--wallet" data-dx="42" data-dy="-34">
+              <span>DLMM</span>
+              <strong>active-bin quote</strong>
+            </div>
+            <div class="story-layer story-layer--route" data-dx="-42" data-dy="34">
+              <span>DeFi</span>
+              <strong>n3x, farms, cover</strong>
+            </div>
+            <div class="story-layer story-layer--pool" data-dx="22" data-dy="-56">
+              <span>Derivatives</span>
+              <strong>perps and options</strong>
+            </div>
+            <div class="story-layer story-layer--settle" data-dx="-52" data-dy="-20">
+              <span>Crosschain</span>
+              <strong>proof and finality</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Products</p>
+          <h2 id="features-title">The current terminal is wired around live state.</h2>
+        </div>
+        <div class="feature-list">
+          <article class="feature-row" data-reveal>
+            <span class="feature-row__number">01</span>
+            <div>
+              <h3>DLMM Spot</h3>
+              <p>Spot execution resolves the deployed pool, quotes the active bin, checks balances, and prepares route_swap drafts through Torii.</p>
+            </div>
+            <span class="feature-chip live">Trade</span>
+          </article>
+          <article class="feature-row" data-reveal>
+            <span class="feature-row__number">02</span>
+            <div>
+              <h3>n3x, farms, cover, automation</h3>
+              <p>The DeFi workspace uses live contracts, farm positions, cover policies, and job queue records before it builds a payload.</p>
+            </div>
+            <span class="feature-chip watch">Yield</span>
+          </article>
+          <article class="feature-row" data-reveal>
+            <span class="feature-row__number">03</span>
+            <div>
+              <h3>Perps and options</h3>
+              <p>The swap desk switches into position and series workflows so derivatives stay tied to engine and factory state.</p>
+            </div>
+            <span class="feature-chip missing">Risk</span>
+          </article>
+          <article class="feature-row" data-reveal>
+            <span class="feature-row__number">04</span>
+            <div>
+              <h3>Launchpad</h3>
+              <p>Live sale lists, contribution windows, claim/refund states, and normalized asset quantities keep token launches testable.</p>
+            </div>
+            <span class="feature-chip guarded">Infra</span>
+          </article>
+          <article class="feature-row" data-reveal>
+            <span class="feature-row__number">05</span>
+            <div>
+              <h3>Wallet and crosschain</h3>
+              <p>Watch account assets, manage Connect handoff, derive transfer lookup keys, load proofs, and compare finality roots.</p>
+            </div>
+            <span class="feature-chip live">Extend</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="access surface" id="access" aria-labelledby="access-title">
+        <div class="access__copy" data-reveal>
+          <p class="eyebrow">Taira testnet</p>
+          <h2 id="access-title">Open the Taira app.</h2>
+          <p>
+            Use the testnet terminal to exercise live reads, prepare drafts, connect a wallet session, and send contract transactions without touching mainnet funds.
+          </p>
+        </div>
+        <div class="access__actions" data-reveal>
+          <a class="action-button primary" href="https://test.soraswap.org" target="_blank" rel="noreferrer">
+            <span>Open testnet</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h12" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+          <a class="action-button secondary" href="#features"><span>Compare products</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SoraSwap.org</span>
+      <span>DLMM spot, n3x, derivatives, cover, launchpad, automation, wallet, and crosschain testing for Sora Nexus.</span>
+    </footer>
+  </body>
+</html>
