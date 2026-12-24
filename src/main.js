@@ -1,317 +1,199 @@
 const root = document.documentElement;
-const hero = document.querySelector(".hero");
-const heroVisual = document.querySelector(".hero__visual");
-const story = document.querySelector(".story");
-const storyPin = document.querySelector(".story__pin");
-const storySteps = [...document.querySelectorAll(".story-step")];
-const storyLayers = [...document.querySelectorAll(".story-layer")];
-const revealTargets = [...document.querySelectorAll("[data-reveal]")];
-const liquidButtons = [...document.querySelectorAll(".action-button")];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const hotspotMargin = 56;
-let lavaLampId = 0;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const sharedSeed = {
-  timingScale: 0.92 + Math.random() * 0.22,
-};
+/* Aurora: slow red light behind the whole page. */
 
-const lavaSvgTemplate = `
-  <svg class="lava-lamp__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lava-__ID__" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f45878">
-          <animate attributeName="stop-color" values="#f45878;#ff7e98;#f45878" dur="7s" repeatCount="indefinite" />
-        </stop>
-        <stop offset="52%" stop-color="#d81c4e">
-          <animate attributeName="stop-color" values="#d81c4e;#f13f68;#d81c4e" dur="7s" repeatCount="indefinite" />
-        </stop>
-        <stop offset="100%" stop-color="#a40522">
-          <animate attributeName="stop-color" values="#a40522;#c10b2d;#a40522" dur="7s" repeatCount="indefinite" />
-        </stop>
-      </linearGradient>
-      <filter id="goo-__ID__" x="-30%" y="-40%" width="160%" height="180%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="blur" />
-        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -9" result="goo" />
-        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-      </filter>
-    <filter id="glow-__ID__" x="-40%" y="-50%" width="180%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="coloredBlur" />
-      <feMerge>
-        <feMergeNode in="coloredBlur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-    <filter id="ripples-__ID__" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="noise">
-        <animate attributeName="baseFrequency" values="0.8;1.1;0.85" dur="9s" repeatCount="indefinite" />
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G">
-        <animate attributeName="scale" values="1.8;2.6;2;2.4;1.8" dur="12s" repeatCount="indefinite" />
-      </feDisplacementMap>
-    </filter>
-      <linearGradient id="sheen-__ID__" x1="-120" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="rgba(255,255,255,0)" />
-        <stop offset="42%" stop-color="rgba(255,232,238,0.26)" />
-        <stop offset="50%" stop-color="rgba(255,255,255,0.58)" />
-        <stop offset="58%" stop-color="rgba(255,210,220,0.3)" />
-        <stop offset="100%" stop-color="rgba(255,255,255,0)" />
-        <animateTransform attributeName="gradientTransform" type="translate" values="-120 0;120 0;-120 0" dur="6s" repeatCount="indefinite" />
-      </linearGradient>
-    </defs>
-    <rect x="0" y="0" width="100" height="60" rx="30" ry="30" fill="url(#lava-__ID__)" opacity="0.16" />
-    <rect x="-10" y="-10" width="120" height="80" rx="40" ry="40" fill="rgba(208,34,67,0.24)" filter="url(#glow-__ID__)" opacity="0.48" />
-    <g filter="url(#goo-__ID__)">
-      <g filter="url(#ripples-__ID__)">
-        <circle cx="20" cy="52" r="20" fill="url(#lava-__ID__)">
-          <animate attributeName="cy" values="52;18;52" keyTimes="0;0.48;1" dur="7.2s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-          <animate attributeName="cx" values="18;36;28;20" keyTimes="0;0.35;0.7;1" dur="8.1s" repeatCount="indefinite" />
-          <animate attributeName="r" values="20;28;20" keyTimes="0;0.5;1" dur="7.2s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-        </circle>
-        <circle cx="84" cy="14" r="18" fill="url(#lava-__ID__)" opacity="0.94">
-          <animate attributeName="cy" values="14;48;14" keyTimes="0;0.5;1" dur="6.8s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-          <animate attributeName="cx" values="84;66;92;84" keyTimes="0;0.3;0.72;1" dur="7.6s" repeatCount="indefinite" />
-          <animate attributeName="r" values="18;25;18" keyTimes="0;0.5;1" dur="6.8s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-        </circle>
-        <circle cx="52" cy="30" r="16" fill="url(#lava-__ID__)" opacity="0.9">
-          <animate attributeName="cy" values="30;44;22;30" keyTimes="0;0.3;0.7;1" dur="8.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.25 0.1 0.25 1;0.42 0 0.58 1" repeatCount="indefinite" />
-          <animate attributeName="cx" values="52;44;60;52" keyTimes="0;0.3;0.7;1" dur="8.8s" repeatCount="indefinite" />
-          <animate attributeName="r" values="16;22;16" keyTimes="0;0.5;1" dur="8.6s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-        </circle>
-        <circle cx="72" cy="56" r="14" fill="url(#lava-__ID__)" opacity="0.88">
-          <animate attributeName="cy" values="56;24;56" keyTimes="0;0.5;1" dur="7.9s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-          <animate attributeName="cx" values="72;86;62;72" keyTimes="0;0.3;0.72;1" dur="9.2s" repeatCount="indefinite" />
-          <animate attributeName="r" values="14;20;14" keyTimes="0;0.5;1" dur="7.9s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-        </circle>
-        <circle cx="10" cy="60" r="0" fill="url(#lava-__ID__)" opacity="0.85">
-          <animate attributeName="cy" values="60;38;18;60" keyTimes="0;0.3;0.55;1" dur="6.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-          <animate attributeName="r" values="0;9;0;0" keyTimes="0;0.35;0.55;1" dur="6.4s" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite" />
-        </circle>
-      </g>
-    </g>
-    <ellipse cx="24" cy="10" rx="16" ry="6" fill="rgba(255,238,244,0.28)">
-      <animate attributeName="opacity" values="0.28;0.1;0.28" dur="4.6s" repeatCount="indefinite" />
-    </ellipse>
-    <ellipse cx="78" cy="38" rx="12" ry="5" fill="rgba(255,228,236,0.22)">
-      <animate attributeName="opacity" values="0.22;0.08;0.22" dur="5.2s" repeatCount="indefinite" />
-    </ellipse>
-    <g style="mix-blend-mode:screen">
-      <rect x="-120" y="0" width="240" height="60" rx="30" ry="30" fill="url(#sheen-__ID__)" opacity="0.58" />
-    </g>
-  </svg>
+const auroraFragment = `
+  precision highp float;
+  uniform vec2 size;
+  uniform float time;
+  uniform float scroll;
+
+  vec2 slope(vec2 p) {
+    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+    return 2.0 * fract(sin(p) * 43758.5453) - 1.0;
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    return mix(
+      mix(dot(slope(i), f), dot(slope(i + vec2(1, 0)), f - vec2(1, 0)), u.x),
+      mix(dot(slope(i + vec2(0, 1)), f - vec2(0, 1)), dot(slope(i + 1.0), f - 1.0), u.x),
+      u.y
+    );
+  }
+
+  void main() {
+    vec2 p = gl_FragCoord.xy / size.y;
+    p.y -= scroll;
+    float bend = noise(p * 0.9 + vec2(time * 0.03, 4.0));
+    float veil = noise(p * vec2(0.8, 1.25) + bend * 1.3 + vec2(-time * 0.022, time * 0.014));
+    float core = noise(p * 1.5 - bend + vec2(9.0, time * 0.02));
+    float light = smoothstep(-0.14, 0.5, veil);
+    vec3 color = vec3(0.02, 0.004, 0.008);
+    color += vec3(0.6, 0.035, 0.08) * light;
+    color += vec3(0.5, 0.13, 0.08) * light * smoothstep(0.05, 0.6, core);
+    color.r /= 1.0 + 0.55 * color.r; // Keeps body text readable over the brightest folds.
+    float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    gl_FragColor = vec4(color + grain / 160.0, 1.0);
+  }
 `;
 
-function parseSvgMarkup(markup) {
-  try {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(markup, "image/svg+xml");
-    const svg = doc.querySelector("svg");
-    if (!svg) return null;
-    svg.querySelectorAll("script, foreignObject").forEach((node) => node.remove());
-    return document.importNode(svg, true);
-  } catch {
-    return null;
+function startAurora(canvas) {
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+  if (!gl) return;
+
+  const program = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, "attribute vec2 at; void main() { gl_Position = vec4(at, 0, 1); }"],
+    [gl.FRAGMENT_SHADER, auroraFragment],
+  ]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
   }
+  gl.bindAttribLocation(program, 0, "at");
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  const size = gl.getUniformLocation(program, "size");
+  const time = gl.getUniformLocation(program, "time");
+  const scroll = gl.getUniformLocation(program, "scroll");
+  let frame = 0;
+  let last = 0;
+
+  function draw(now) {
+    gl.uniform1f(time, calm.matches ? 40 : 40 + now / 1000);
+    gl.uniform1f(scroll, window.scrollY / window.innerHeight / 3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  // The light is soft, so half resolution at 30 frames a second is plenty.
+  function loop(now) {
+    frame = requestAnimationFrame(loop);
+    if (now - last < 32) return;
+    last = now;
+    draw(now);
+  }
+
+  function resize() {
+    canvas.width = Math.ceil(window.innerWidth / 2);
+    canvas.height = Math.ceil(window.innerHeight / 2);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(size, canvas.width, canvas.height);
+    draw(performance.now());
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (!document.hidden && !calm.matches) frame = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("scroll", () => calm.matches && draw(0), { passive: true });
+  document.addEventListener("visibilitychange", sync);
+  calm.addEventListener("change", sync);
+  resize();
+  sync();
 }
 
-function buildLavaLamp() {
-  const lamp = document.createElement("span");
-  lamp.className = "lava-lamp";
-  lamp.setAttribute("aria-hidden", "true");
+startAurora(document.querySelector(".aurora"));
 
-  const id = ++lavaLampId;
-  const timingScale = sharedSeed.timingScale * (0.9 + Math.random() * 0.24);
-  const turbulenceSeed = Math.floor(1 + Math.random() * 9000);
+/* The phone and sun lean toward the pointer. */
 
-  let svg = lavaSvgTemplate.replace(/__ID__/g, String(id));
-  svg = svg.replace(/seed="8"/g, `seed="${turbulenceSeed}"`);
-  svg = svg.replace(/dur="([0-9.]+)s"/g, (_match, duration) => {
-    const jitter = 0.92 + Math.random() * 0.2;
-    const scaled = (Number.parseFloat(duration) * timingScale * jitter).toFixed(2);
-    return `dur="${scaled}s"`;
+const hero = document.querySelector(".hero");
+const stage = document.querySelector(".stage");
+
+hero.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch" || calm.matches) return;
+  const box = hero.getBoundingClientRect();
+  stage.style.setProperty("--px", (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3));
+  stage.style.setProperty("--py", (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
+});
+
+/* Price bins */
+
+const chart = document.querySelector(".bins__chart");
+const range = document.querySelector("#bins-range");
+const price = document.querySelector("#bins-price");
+const start = Number(range.defaultValue);
+const binStep = 0.005;
+
+const bins = Array.from({ length: Number(range.max) + 1 }, (_, index) => {
+  const bin = document.createElement("i");
+  const distance = (index - start) / 9;
+  bin.style.setProperty("--size", `${22 + 66 * Math.exp(-distance * distance) + 6 * Math.sin(index * 2.4)}%`);
+  chart.append(bin);
+  return bin;
+});
+
+function showPrice() {
+  const active = Number(range.value);
+  const change = ((1 + binStep) ** (active - start) - 1) * 100;
+  const label = active === start ? "Starting price" : `Price ${change > 0 ? "+" : "−"}${Math.abs(change).toFixed(1)}%`;
+  bins.forEach((bin, index) => {
+    bin.className = index === active ? "active" : index < active ? "below" : "";
   });
-
-  let animationIndex = 0;
-  svg = svg.replace(/<(animate(?:Transform)?)(\s)/g, (_match, tag, spacing) => {
-    const offset = -(Math.random() * 4 + animationIndex * 0.12).toFixed(2);
-    animationIndex += 1;
-    return `<${tag} begin="${offset}s"${spacing}`;
-  });
-
-  const svgNode = parseSvgMarkup(svg);
-  if (svgNode) lamp.appendChild(svgNode);
-  return lamp;
+  price.textContent = label;
+  range.setAttribute("aria-valuetext", label);
+  range.style.setProperty("--at", `${(active / Number(range.max)) * 100}%`);
 }
 
-let scrollY = window.scrollY;
-let ticking = false;
-let viewportHeight = window.innerHeight;
-let headerOffset = 0;
-let storyTop = 0;
-let storyTravel = 1;
+range.addEventListener("input", showPrice);
+showPrice();
 
-function clamp(value, min, max) {
-  return Math.min(Math.max(value, min), max);
-}
+/* Farm art: a seigaiha wave pattern, back row first. */
 
-function smoothstep(value) {
-  const t = clamp(value, 0, 1);
-  return t * t * (3 - 2 * t);
-}
+const farm = document.querySelector("#farm-art");
+const rings = [
+  [60, "#5d0a16"],
+  [45, "#a81022"],
+  [30, "#ee2233"],
+  [15, "#ff8a6e"],
+];
 
-function readHeaderOffset() {
-  const value = Number.parseFloat(window.getComputedStyle(root).getPropertyValue("--header-height"));
-  return Number.isFinite(value) ? value : 0;
-}
-
-function measureScrollSections() {
-  viewportHeight = window.innerHeight;
-  headerOffset = readHeaderOffset();
-
-  if (story) {
-    const rect = story.getBoundingClientRect();
-    const pinnedViewport = storyPin
-      ? Math.min(storyPin.offsetHeight, Math.max(viewportHeight - headerOffset, 1))
-      : Math.max(viewportHeight - headerOffset, 1);
-    storyTop = rect.top + (window.scrollY || window.pageYOffset);
-    storyTravel = Math.max(story.offsetHeight - pinnedViewport, 1);
-  }
-}
-
-function updateScrollState() {
-  scrollY = window.scrollY || window.pageYOffset;
-  const reduced = reducedMotion.matches;
-
-  root.style.setProperty("--hero-field-y", `${reduced ? 0 : scrollY * -0.08}px`);
-
-  if (hero) {
-    const rect = hero.getBoundingClientRect();
-    const heroProgress = clamp((0 - rect.top) / Math.max(rect.height * 0.82, 1), 0, 1);
-    root.style.setProperty("--hero-board-scroll-y", `${reduced ? 0 : heroProgress * -88}px`);
-    root.style.setProperty("--hero-board-scroll-tilt", `${reduced ? 0 : heroProgress * -2.4}deg`);
-  }
-
-  if (story) {
-    const progress = clamp((scrollY - storyTop + headerOffset) / storyTravel, 0, 1);
-    const easedProgress = smoothstep(progress);
-    const parallaxProgress = reduced ? 0 : easedProgress;
-
-    root.style.setProperty("--story-progress", progress.toFixed(4));
-    root.style.setProperty("--story-phone-x", `${reduced ? 0 : (parallaxProgress - 0.5) * 34}px`);
-    root.style.setProperty("--story-phone-y", `${reduced ? 0 : 28 - parallaxProgress * 92}px`);
-    root.style.setProperty("--story-phone-scale", `${reduced ? 1 : (0.965 + parallaxProgress * 0.055).toFixed(3)}`);
-    root.style.setProperty("--story-phone-tilt-y", `${reduced ? 0 : parallaxProgress * 7}deg`);
-    root.style.setProperty("--story-phone-tilt-z", `${reduced ? 0 : parallaxProgress * -4.5}deg`);
-    root.style.setProperty("--story-meter", `${22 + progress * 78}%`);
-    root.style.setProperty("--story-meter-px", `${220 + progress * 560}px`);
-
-    const activeStep = clamp(Math.floor(progress * storySteps.length), 0, storySteps.length - 1);
-    storySteps.forEach((step, index) => {
-      step.classList.toggle("is-active", index === activeStep);
-    });
-
-    storyLayers.forEach((layer) => {
-      const dx = Number(layer.dataset.dx || 0);
-      const dy = Number(layer.dataset.dy || 0);
-      layer.style.setProperty("--tx", `${dx * parallaxProgress * 1.35}px`);
-      layer.style.setProperty("--ty", `${dy * parallaxProgress * 1.35}px`);
-    });
-  }
-
-  ticking = false;
-}
-
-function requestScrollUpdate() {
-  if (!ticking) {
-    ticking = true;
-    window.requestAnimationFrame(updateScrollState);
-  }
-}
-
-function updatePointer(event) {
-  if (!heroVisual || window.matchMedia("(pointer: coarse)").matches) return;
-
-  const rect = heroVisual.getBoundingClientRect();
-  const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-  const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-
-  setPointerVars(clamp(x, -1, 1), clamp(y, -1, 1));
-}
-
-function updateButtonHotspots(event) {
-  liquidButtons.forEach((button) => {
-    const rect = button.getBoundingClientRect();
-    const withinX = event.clientX >= rect.left - hotspotMargin && event.clientX <= rect.right + hotspotMargin;
-    const withinY = event.clientY >= rect.top - hotspotMargin && event.clientY <= rect.bottom + hotspotMargin;
-    if (!withinX || !withinY) return;
-    button.style.setProperty("--x", `${event.clientX - rect.left}px`);
-    button.style.setProperty("--y", `${event.clientY - rect.top}px`);
-  });
-}
-
-function resetPointer() {
-  setPointerVars(0, 0);
-}
-
-function setPointerVars(x, y) {
-  root.style.setProperty("--hero-shift-x", `${x * -10}px`);
-  root.style.setProperty("--hero-shift-y", `${y * -8}px`);
-  root.style.setProperty("--route-back-x", `${x * 12}px`);
-  root.style.setProperty("--route-back-y", `${y * 18}px`);
-  root.style.setProperty("--route-front-x", `${x * -20}px`);
-  root.style.setProperty("--route-front-y", `${y * -14}px`);
-  root.style.setProperty("--phone-x", `${x * 16}px`);
-  root.style.setProperty("--phone-y", `${y * 14}px`);
-}
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { rootMargin: "0px 0px -12% 0px", threshold: 0.18 }
-);
-
-revealTargets.forEach((target) => revealObserver.observe(target));
-
-liquidButtons.forEach((button) => {
-  button.classList.add("lava-lamp-btn");
-  button.style.setProperty("--liquid-radius", window.getComputedStyle(button).borderRadius);
-  if (!button.querySelector(".lava-lamp")) {
-    if (!reducedMotion.matches) {
-      button.prepend(buildLavaLamp());
+for (let row = 0; row < 7; row += 1) {
+  for (let column = -1; column < 5; column += 1) {
+    const wave = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    wave.style.setProperty("--delay", `${-(row * 0.7 + column * 0.45)}s`);
+    for (const [radius, fill] of rings) {
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ring.setAttribute("cx", column * 120 + (row % 2) * 60);
+      ring.setAttribute("cy", 84 + row * 40);
+      ring.setAttribute("r", radius);
+      ring.setAttribute("fill", fill);
+      wave.append(ring);
     }
+    farm.append(wave);
   }
-  if (!button.querySelector(".reflection")) {
-    const reflection = document.createElement("span");
-    reflection.className = "reflection";
-    reflection.setAttribute("aria-hidden", "true");
-    button.prepend(reflection);
-  }
-});
-
-window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-window.addEventListener("resize", () => {
-  measureScrollSections();
-  requestScrollUpdate();
-});
-window.addEventListener("load", () => {
-  measureScrollSections();
-  requestScrollUpdate();
-});
-window.addEventListener("pointermove", updateButtonHotspots, { passive: true });
-
-if (heroVisual) {
-  heroVisual.addEventListener("pointermove", updatePointer);
-  heroVisual.addEventListener("pointerleave", resetPointer);
 }
 
-measureScrollSections();
-updateScrollState();
-resetPointer();
+/* Reveal sections once, and pause decorative loops that are off screen. */
+
+root.classList.add("js");
+
+const reveal = new IntersectionObserver(
+  (entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("seen");
+      reveal.unobserve(target);
+    }
+  },
+  { rootMargin: "0px 0px -10%", threshold: 0.12 },
+);
+document.querySelectorAll("[data-reveal]").forEach((target) => reveal.observe(target));
+
+const loops = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) target.classList.toggle("idle", !isIntersecting);
+});
+document.querySelectorAll(".stage, .marquee, .card, .gate").forEach((target) => loops.observe(target));
 
 customElements.whenDefined("iroha-connect").then(() => {
   document.querySelector(".wallet-connect").strings = {
