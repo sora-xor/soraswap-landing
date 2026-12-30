@@ -19,23 +19,35 @@
     <title>SoraSwap | DeFi on SORA Nexus</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="./assets/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./src/styles.css?v=20261225-sky" />
+    <link rel="stylesheet" href="./src/styles.css?v=20261230-cloud" />
     <script type="module" src="./vendor/iroha-connect-13ec0d225330/iroha-connect.js" integrity="sha384-AZjq/JgDBrujqW2XkexI+45cYsbA2NOrMir04BV9wDoAzYtR+U8GDnnpx5EG4SL7"></script>
-    <script src="./src/main.js?v=20261225-sky" defer></script>
+    <script>
+      // Settle the motion setting before the first paint. A saved choice beats the system one.
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("soraswap-motion");
+        } catch {}
+        const still = saved ? saved === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.classList.toggle("still", still);
+      })();
+    </script>
+    <script src="./src/kit.js?v=20261230-cloud" defer></script>
+    <script src="./src/world.js?v=20261230-cloud" defer></script>
+    <script src="./src/studio.js?v=20261230-cloud" defer></script>
+    <script src="./src/main.js?v=20261230-cloud" defer></script>
   </head>
   <body>
     <svg class="sprite" aria-hidden="true">
       <defs>
-        <linearGradient id="disc" x1=".3" y1="0" x2=".6" y2="1">
-          <stop stop-color="#ff6a52" />
-          <stop offset=".45" stop-color="#ee2233" />
-          <stop offset="1" stop-color="#8d0c1c" />
-        </linearGradient>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
         <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5" /></symbol>
         <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 8V5.5A1.5 1.5 0 0 0 17.5 4H6a2 2 0 0 0 0 4h13a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 20H6a2 2 0 0 1-2-2V6M16 14h.01" /></symbol>
         <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M9 16v-5M13.5 16V7M18 16v-3" /></symbol>
         <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M9 15 6 12c1.5-5 5-8.5 12.5-8.5C18.5 11 15 14.5 9 15ZM6 12H3l2.5-4H8M12 15v3l-4 2.5V15M4 20l2.5-2.5" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></symbol>
         <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" /></symbol>
         <!-- The ソラ mark from the SORA logo. -->
         <symbol id="sora-kana" viewBox="169.8 53.6 30.9 14.8">
@@ -50,17 +62,19 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
     <canvas class="aurora" aria-hidden="true"></canvas>
+    <canvas class="world" aria-hidden="true"></canvas>
 
     <header class="site-header">
       <a class="brand" href="#top" aria-label="SoraSwap home">
         <img src="./assets/brand/sora-logomark.svg" alt="" width="38" height="38" />
         <span>SoraSwap</span>
       </a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" id="nav" aria-label="Main">
         <a href="#pools">Pools</a>
         <a href="#products">Products</a>
         <a href="#signing">How it works</a>
         <a href="#testnet">Testnet</a>
+        <i class="nav__pill" aria-hidden="true"></i>
       </nav>
       <iroha-connect
         class="wallet-connect"
@@ -70,12 +84,21 @@
         launch-protocol="fearless"
         sakura="off"
       ></iroha-connect>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
     </header>
 
     <main id="main">
       <section class="hero wrap" id="top" aria-labelledby="hero-title">
         <div class="hero__copy">
-          <h1 id="hero-title">Swap, earn and hedge under one sky.</h1>
+          <h1 id="hero-title" aria-label="Swap, earn and hedge under one sky.">
+            <span class="word" aria-hidden="true"><b style="--n: 0">Swap,</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 1">earn</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 2">and</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 3">hedge</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 4">under</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 5">one</b></span>
+            <span class="word" aria-hidden="true"><b style="--n: 6">sky.</b></span>
+          </h1>
           <p class="lead">
             SoraSwap brings spot trading, a stable basket, derivatives and token launches together in one app on SORA Nexus.
           </p>
@@ -89,18 +112,11 @@
         </div>
 
         <div class="stage" aria-hidden="true">
-          <div class="sun">
-            <i style="--y: 17%; --x: 76%; --w: 60%; --h: 3%; --d: 19s"></i>
-            <i style="--y: 30%; --x: 9%; --w: 50%; --h: 4.2%; --d: 26s"></i>
-            <i style="--y: 49%; --x: 52%; --w: 40%; --h: 4.6%; --d: 23s"></i>
-            <i style="--y: 62%; --x: -34%; --w: 50%; --h: 5.6%; --d: 31s"></i>
-            <i style="--y: 77%; --x: 22%; --w: 62%; --h: 7%; --d: 28s"></i>
-          </div>
           <div class="tilt">
-            <div class="phone">
-              <div class="phone__edge"></div>
+            <div class="phone" data-step="ready">
+              <div class="phone__side"></div>
               <div class="phone__body">
-                <div class="phone__scene"></div>
+                <div class="phone__scene art" data-scene="orb"><canvas></canvas></div>
                 <div class="phone__bar"><span>9:41</span><b></b><span class="battery"></span></div>
                 <div class="phone__brand">
                   <img src="./assets/brand/sora-logomark.svg" alt="" />SoraSwap
@@ -112,26 +128,39 @@
                   <span><svg class="icon"><use href="#i-rocket" /></svg>Launch</span>
                   <span><svg class="icon"><use href="#i-dots" /></svg>More</span>
                 </div>
+                <div class="phone__glare"></div>
               </div>
-              <div class="panel panel--pay">
+              <div class="panel panel--xor">
                 <small>You pay</small>
                 <strong>100</strong>
                 <span class="token"><img src="./assets/brand/xor-token.svg" alt="" />XOR</span>
               </div>
-              <div class="panel panel--get">
+              <div class="panel panel--usdt">
                 <small>You receive</small>
                 <strong>102.48</strong>
                 <span class="token"><svg><use href="#usdt" /></svg>USDT</span>
               </div>
               <div class="flip"><svg class="icon"><use href="#i-swap" /></svg></div>
+              <div class="phone__coin">
+                <img src="./assets/brand/xor-token.svg" alt="" />
+                <svg><use href="#usdt" /></svg>
+              </div>
               <dl class="terms">
                 <div><dt>Example quote</dt><dd>1 XOR = 1.0248 USDT</dd></div>
                 <div><dt>Minimum received</dt><dd>101.96 USDT</dd></div>
               </dl>
-              <div class="phone__swap button--liquid">Swap</div>
+              <div class="phone__swap button--liquid">
+                <span data-for="ready">Swap</span>
+                <span data-for="sign">Approve in your wallet</span>
+                <span data-for="done"><svg class="icon"><use href="#i-check" /></svg>Swapped</span>
+              </div>
             </div>
           </div>
         </div>
+        <button class="motion" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg>
+          <span>Pause motion</span>
+        </button>
       </section>
 
       <div class="marquee" aria-hidden="true">
@@ -148,107 +177,73 @@
       </div>
 
       <section class="pools wrap" id="pools" aria-labelledby="pools-title">
-        <div class="pools__copy" data-reveal>
-          <h2 id="pools-title">Swaps fill one price bin at a time</h2>
+        <div class="pools__copy" data-reveal data-depth="0.09">
+          <h2 id="pools-title" data-words>Swaps fill one price bin at a time</h2>
           <p>
             Each pool splits its liquidity into narrow price bins. A swap fills from the active bin, then moves to the next one when that runs out.
           </p>
-          <p>Move the price and watch the pool change sides.</p>
+          <p>Drag the price, or send a swap through and watch it fill.</p>
         </div>
-        <div class="bins" data-reveal>
+        <div class="bins" data-reveal data-depth="-0.05">
           <div class="bins__legend">
             <span class="usdt">USDT waits below</span>
             <output id="bins-price" for="bins-range">Starting price</output>
             <span class="xor">XOR waits above</span>
           </div>
-          <div class="bins__chart" aria-hidden="true"></div>
+          <div class="bins__chart art" data-scene="bins" aria-hidden="true"><canvas></canvas></div>
           <label class="sr-only" for="bins-range">Pool price</label>
-          <input id="bins-range" type="range" min="0" max="30" value="15" step="1" />
+          <input id="bins-range" type="range" min="0" max="31" value="15.5" step="any" />
+          <div class="bins__swaps">
+            <button class="button button--quiet" type="button" data-swap="USDT">Swap USDT in</button>
+            <button class="button button--quiet" type="button" data-swap="XOR">Swap XOR in</button>
+          </div>
         </div>
       </section>
 
       <section class="products wrap" id="products" aria-labelledby="products-title">
-        <h2 id="products-title" data-reveal>Everything around the swap</h2>
+        <h2 id="products-title" data-reveal data-words>Everything around the swap</h2>
         <div class="cards">
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="-0.03">
             <h3>n3x, a basket of stablecoins</h3>
             <p>Mint n3x with USDT, USDC and KUSD. Redeem it for a share of the same basket.</p>
-            <svg class="art art--basket" viewBox="0 0 480 300">
-              <path class="flow" d="M96 82C100 170 170 190 240 236M240 62V200M384 82C380 170 310 190 240 236" />
-              <g class="coin"><circle cx="96" cy="76" r="44" /><text x="96" y="82">USDT</text></g>
-              <g class="coin"><circle cx="240" cy="56" r="44" /><text x="240" y="62">USDC</text></g>
-              <g class="coin"><circle cx="384" cy="76" r="44" /><text x="384" y="82">KUSD</text></g>
-              <circle class="halo" cx="240" cy="278" r="128" />
-              <circle cx="240" cy="278" r="104" fill="url(#disc)" />
-              <text class="big" x="240" y="262">n3x</text>
-            </svg>
+            <div class="art" data-scene="basket" aria-hidden="true"><canvas></canvas></div>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="0.08">
             <h3>Perps and options</h3>
             <p>Take a leveraged position with perps, or buy an option where the premium is the most you can lose.</p>
-            <svg class="art art--payoff" viewBox="0 0 480 300">
-              <circle cx="318" cy="186" r="84" fill="url(#disc)" />
-              <rect class="ground" y="186" width="480" height="114" />
-              <path class="axis" d="M0 186H480" />
-              <path class="perp" d="M120 300 457 4" />
-              <path class="option" pathLength="1" d="M0 226H250L480 24" />
-              <circle class="dot" cx="250" cy="226" r="7" />
-              <text x="24" y="250">Option</text>
-              <text class="dim" x="176" y="284">Perp</text>
-            </svg>
+            <div class="art" data-scene="payoff" aria-hidden="true"><canvas></canvas><span class="tag"></span><span class="tag"></span></div>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="-0.03">
             <h3>Token launches with refunds</h3>
             <p>Set a fixed price and a funding goal. Buyers claim their tokens if the sale succeeds, or a refund if it fails.</p>
-            <svg class="art art--launch" viewBox="0 0 480 300">
-              <defs><clipPath id="sea"><path d="M0 0H480V236H0Z" /></clipPath></defs>
-              <path class="goal" d="M40 70H440" />
-              <text x="40" y="58">Goal</text>
-              <g clip-path="url(#sea)"><circle class="rise" cx="240" cy="172" r="102" fill="url(#disc)" /></g>
-              <g class="waves">
-                <path d="M128 252H352" /><path d="M164 270H316" /><path d="M204 288H276" />
-              </g>
-            </svg>
+            <div class="art" data-scene="launch" aria-hidden="true"><canvas></canvas><span class="tag"></span></div>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="0.08">
             <h3>Cover for a price that stays down</h3>
             <p>A quick dip doesn’t trigger it. Cover pays when the price stays below your barrier for long enough.</p>
-            <svg class="art art--cover" viewBox="0 0 480 300">
-              <defs><clipPath id="below"><path d="M0 150H480V300H0Z" /></clipPath></defs>
-              <path class="loss" clip-path="url(#below)" d="M0 70C40 60 60 176 104 172S140 74 190 84 236 250 300 244 372 236 400 206 452 120 480 104V150H0Z" />
-              <path class="barrier" d="M0 150H480" />
-              <path class="price" pathLength="1" d="M0 70C40 60 60 176 104 172S140 74 190 84 236 250 300 244 372 236 400 206 452 120 480 104" />
-              <text x="296" y="138">Barrier</text>
-              <path class="span" d="M222 274H430M222 266v16M430 266v16" />
-            </svg>
+            <div class="art" data-scene="cover" aria-hidden="true"><canvas></canvas><span class="tag"></span><span class="tag"></span></div>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="-0.03">
             <h3>Farms</h3>
             <p>Stake tokens in a farm and claim rewards as they build up.</p>
-            <svg class="art art--farm" viewBox="0 0 480 300" id="farm-art"></svg>
+            <div class="art" data-scene="farm" aria-hidden="true"><canvas></canvas></div>
           </article>
 
-          <article class="card" data-reveal>
+          <article class="card" data-reveal data-depth="0.08">
             <h3>XOR across chains</h3>
             <p>Look up XOR routes and follow recent transfers in and out of SORA Nexus.</p>
-            <svg class="art art--bridge" viewBox="0 0 480 300">
-              <path class="deck" d="M-10 262C120 262 130 128 240 128S360 262 490 262" />
-              <path class="rail" d="M-10 226C120 226 130 92 240 92S360 226 490 226" />
-              <path class="posts" d="M50 217v36M104 180v36M150 126v36M194 99v36M240 92v36M286 99v36M330 126v36M376 180v36M430 217v36" />
-              <g class="rider"><image href="./assets/brand/xor-token.svg" x="-24" y="-24" width="48" height="48" /></g>
-              <path class="reflect" d="M150 288H330M190 276H290" />
-            </svg>
+            <div class="art" data-scene="bridge" aria-hidden="true"><canvas></canvas><span class="tag"></span><span class="tag"></span></div>
           </article>
         </div>
       </section>
 
       <section class="signing wrap" id="signing" aria-labelledby="signing-title">
-        <h2 id="signing-title" data-reveal>Nothing moves until you sign</h2>
-        <ol class="steps" data-reveal>
+        <h2 id="signing-title" data-reveal data-words>Nothing moves until you sign</h2>
+        <ol class="steps">
           <li>
             <h3>Connect</h3>
             <p>Scan a QR code to pair your Fearless wallet. Your keys stay in the wallet.</p>
@@ -265,17 +260,17 @@
       </section>
 
       <section class="gate" id="testnet" aria-labelledby="gate-title">
-        <div class="gate__scene" aria-hidden="true"></div>
-        <img class="gate__twig" src="./assets/scene/maple-twig.webp" alt="" width="640" height="320" loading="lazy" />
-        <div class="gate__copy wrap" data-reveal>
-          <h2 id="gate-title">Step through the gate</h2>
-          <p>
-            Taira is the public testnet for SORA Nexus. It runs on test assets, so you can look around without putting real money at risk.
-          </p>
-          <a class="button button--liquid" href="https://test.soraswap.org" target="_blank" rel="noreferrer">
-            Open the testnet
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-          </a>
+        <div class="gate__view">
+          <div class="gate__copy wrap" data-reveal>
+            <h2 id="gate-title" data-words>Step through the gate</h2>
+            <p>
+              Taira is the public testnet for SORA Nexus. It runs on test assets, so you can look around without putting real money at risk.
+            </p>
+            <a class="button button--liquid" href="https://test.soraswap.org" target="_blank" rel="noreferrer">
+              Open the testnet
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
         </div>
       </section>
     </main>
